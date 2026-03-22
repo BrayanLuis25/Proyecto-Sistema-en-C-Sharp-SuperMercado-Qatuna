@@ -1,0 +1,38 @@
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+
+@{
+    ViewData["Title"] = "Buenos días Administrador";
+    Layout = "_Layout";
+}
+<!--ViewData["Title"] = "Inventario Qatuna";
+👉 Esto define el título de la página actual, y ese valor se transfiere desde la vista (o controlador) al layout (_Layout.cshtml) para mostrarse dinámicamente.
+
+En el layout, se puede mostrar así:
+
+cshtml
+Copiar
+Editar
+<title>@ViewData"Title"</title>-->
+<header>
+
+
+</header>
+<div class="container mt-5">
+    <div class="text-center">
+        <h1 class="display-4 text-primary mb-4">¡Bienvenido, @ViewBag.UsuarioNombre!</h1>
+        <p class="lead">Estamos felices de tenerte con nosotros.</p>
+        <hr class="my-4">
+        <p>Aprende más sobre cómo crear aplicaciones web con ASP.NET Core en el siguiente enlace:</p>
+        <a class="btn btn-outline-primary btn-lg" href="https://learn.microsoft.com/aspnet/core" target="_blank">
+            Documentación oficial
+        </a>
+    </div>
+</div>
+
+ 
+
+
+<!-- Aquí puedes agregar el contenido de la vista de inicio de la aplicación -->

@@ -1,0 +1,31 @@
+.carrusel {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  height: 400px; /* define una altura fija */
+}
+
+.slides {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+
+.slide {
+  min-width: 100%;
+  box-sizing: border-box;
+}
+
+  .slide img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    object-fit: cover; /* cubre el espacio recortando la imagen si es necesario */
+  }
+
+  .tit{
+
+      text-align:center;
+  }

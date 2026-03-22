@@ -1,0 +1,158 @@
+
+
+ <!-- Encabezado -->
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+    
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    <!--CARRUSEL-->
+    <link rel="stylesheet" href="~/css/stylecarru.css" />
+
+    <!-- CSS PERSONALIZADO HAY-->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/appQatunaSist.styles.css" asp-append-version="true" />
+    <link rel=" stylesheet" href="~/css/estilos.css" asp-append-version="true" />
+<!-- Bootstrap CSS  -jscript-, aunque ese scrip deberia ir abajo  los enlaces APLICAN ESTILOS LOS LINK -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!--Sí, este script carga JavaScript de Bootstrap desde la CDN.
+ Es suficiente para que funcione el menú desplegable, el botón hamburguesa y componentes dinámicos (como dropdown, collapse, etc.).
+El link de bootstrap-icons es el que permite que se vean los íconos como bi bi-cart4, bi bi-house-door, etc.-->
+  
+  </head>
+
+
+  <body>  
+<header>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm" style="background: linear-gradient(90deg,  #FF6347, #FF0000 );">
+        <div class="container-fluid">
+            <!-- Logo -->
+            <a class="navbar-brand fw-bold text-success" asp-area="" asp-controller="Inventario" asp-action="Index">
+                <i class="bi bi-cart4"></i> AdminInventarioQatuna
+            </a>
+
+
+            <!-- Botón Hamburguesa (Pantallas Pequeñas) el princiapl necesita el boton hambuarguesa relaciondo con id=navbarNav -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Menú -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active fw-bold text-dark" asp-area="" asp-controller="Inventario" asp-action="Index">
+                            <i class="bi bi-house-door"></i> Inicio
+                        </a>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link fw-bold text-dark dropdown-toggle" asp-area="" asp-controller="Inventario" asp-action="Privacy" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-list"></i> Productos
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <li>
+                                <a class="dropdown-item" asp-area="" asp-controller="Inventario" asp-action="ListadoProductos">Lista de Productos</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" asp-area="" asp-controller="Inventario" asp-action="Index">Productos</a>
+                            </li>
+                             
+
+
+
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link fw-bold text-dark" asp-area="" asp-controller="Inventario" asp-action="#">
+                            <i class="bi bi-cart"></i> Carrito
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-bold text-dark" asp-area="" asp-controller="Home" asp-action="Contact">
+                            <i class="bi bi-envelope"></i> Contáctenos
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- Botón Adicional -->
+                <a asp-area="" asp-controller="Registro" asp-action="Register" class="btn btn-primary ms-3">
+                    <i class="bi bi-person-plus"></i> Registro
+                </a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+
+
+
+
+    <div class="container mt-4">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+    <!-- Pie de Página -->
+    <footer class="text-center text-white py-3" style="background: linear-gradient(90deg,  #FF6347, #FF0000 );">
+        <div class="container">
+            <p class="mb-0">
+                &copy; 2025 - GestionInventario2025-Q
+            </p>
+            <a class="text-white" asp-area="" asp-controller="Home" asp-action="Privacy">
+                Política de Privacidad
+            </a>
+        </div>
+    </footer>
+
+
+
+
+    <!-- Colocar estos scripts al final del body -->
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+ <script src="~/js/site.js" asp-append-version="true"></script><!--Carga tu JavaScript personalizado.-->
+    @await RenderSectionAsync("Scripts", required: false) <!--Permite que las vistas parciales o páginas específicas agreguen scripts propios.-->
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script> <!--Deberías agregar el siguiente código al final del <body> para cargar correctamente el JavaScript de Bootstrap:-->
+
+</body>
+
+
+</html>
+<!---SCRIPTS->
+
+    let currentSlide = 0;
+
+    // Función para cambiar de slide
+    function moveSlide(step) {
+        const slides = document.querySelector('.slides');
+        const totalSlides = document.querySelectorAll('.slide').length;
+
+        currentSlide = (currentSlide + step + totalSlides) % totalSlides;
+        slides.style.transform = `translateX(${-currentSlide * 100}%)`;
+    }
+
+    // Función para cambiar automáticamente
+    function autoSlide() {
+        moveSlide(1); // Mueve al siguiente slide automáticamente
+    }
+
+    // Ejecutar el cambio automático cada 3 segundos
+    setInterval(autoSlide, 3000);
+
+    // Mostrar el estado inicial del carrusel
+    document.addEventListener('DOMContentLoaded', () => {
+        moveSlide(0);
+    });
+

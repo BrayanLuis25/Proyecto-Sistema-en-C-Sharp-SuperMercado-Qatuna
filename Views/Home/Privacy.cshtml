@@ -1,0 +1,69 @@
+@{
+   ViewData["Title"] = "Privacy";
+    Layout = "_Layoutprivacy";
+}
+
+
+<!-- tal vista privacy usare tal layout por eso son compartidas,compraten ahi se agrupan vista y le debo decir en esta calse acual-->
+
+    <!-- Encabezado -->
+    <header>
+   <h1 class="tit"> SuperMercado Qatuna </h1>
+
+   <h4>Bienvenido, disfrute la experiencia.............</h4>
+        <section>
+
+            <div class="carrusel">
+                <div class="slides">
+                    <div class="slide">
+                        <img src="~/imgs/qatunaHome.png" alt="Banner 1">
+                    </div>
+                    <div class="slide">
+                        <img src="~/imgs/qatuna2.jpg" alt="Banner 2">
+                    </div>
+                    <div class="slide">
+                        <img src="~/imgs/qatuna3.jpg" alt="Banner 3">
+                    </div>
+                </div>
+                <div class="controls">
+                    <span class="prev" onclick="moveSlide(-1)">&#10094;</span>
+                    <span class="next" onclick="moveSlide(1)">&#10095;</span>
+                </div
+            </div>
+
+
+      
+
+        </section>
+    </header>
+
+ <!-- Contenido Principal -->
+   
+
+@section Scripts{  
+<script>
+    let currentSlide = 0;
+
+    // Función para cambiar de slide
+    function moveSlide(step) {
+        const slides = document.querySelector('.slides');
+        const totalSlides = document.querySelectorAll('.slide').length;
+
+        currentSlide = (currentSlide + step + totalSlides) % totalSlides;
+        slides.style.transform = `translateX(${-currentSlide * 100}%)`;
+    }
+
+    // Función para cambiar automáticamente
+    function autoSlide() {
+        moveSlide(1); // Mueve al siguiente slide automáticamente
+    }
+
+    // Ejecutar el cambio automático cada 3 segundos
+    setInterval(autoSlide, 3000);
+
+    // Mostrar el estado inicial del carrusel
+    document.addEventListener('DOMContentLoaded', () => {
+        moveSlide(0);
+    });
+</script>
+ }

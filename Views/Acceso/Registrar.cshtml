@@ -1,0 +1,94 @@
+
+
+<!-- SE CREA EL METODO GET REGISTRAR Y EL CONTROLADOR ACCESO APUNTO HACIA ACA Y GENERA UN URL Y LA VISTA CON ACCION APUNTA HACIA ACA CON EL METODO POST-->
+
+@model appQatunaSist.DTO.UsuarioVM
+
+@{
+    ViewData["Title"] = "Registrar Usuario";
+}
+<style>
+    .form-label {
+        font-weight: bold;
+        color: #CC5500; /* Color destacado */
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<h2 class="mb-4" style="color: #CC5500; border-bottom: 2px solid #FAD6A5; display: inline-block; padding-bottom: 5px;">Registrar nuevo usuario</h2>
+
+<!--asp-action: Especifica el nombre de la acción dentro del controlador.
+asp-controller: Especifica el nombre del controlador que contiene esa acción.-->
+<!--(RESPONSE)GET: DEL SERVIDOR AL CLIENTE ; (REQUEST)POST->CLIENTE AL SERVIDOR  :La acción Registrar viene por GET cuando tú simplemente accedes a la URL, desde el navegador o desde un enlace. Eso significa que estás solicitando la vista para llenar el formulario.
+  OJO:asp-action="Registrar" indica que, cuando el formulario se envíe, se llamará a la acción Registrar del controlador. Si es un formulario POST, se invoca el método [HttpPost] del controlador.
+
+asp-action="Registrar" hace referencia a la acción Registrar en el controlador.
+Por lo tanto, asp-action="Registrar" hace referencia a la acción Registrar,esta acccion se invoca al metodoregistrar con atributo de la solictiud tanto para GET como para POST, pero el tipo de solicitud (GET o POST) depende del método del formulario (method="get" o method="post").
+Si el formulario usa method="post", se ejecutará la acción Registrar con el atributo [HttpPost] para procesar los datos enviados. y deuelve una vista
+-->
+
+
+@Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+<form asp-action="Registrar" method="post" class="needs-validation" novalidate>
+    @Html.AntiForgeryToken()
+
+    <div class="form-group mb-3">
+        <label asp-for="Loginu" class="form-label"></label>
+        <input asp-for="Loginu" class="form-control" />
+        <span asp-validation-for="Loginu" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Contraseña" class="form-label"></label>
+        <input asp-for="Contraseña" class="form-control" type="password" />
+        <span asp-validation-for="Contraseña" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-4">
+        <label asp-for="ConfirmarContraseña" class="form-label"></label>
+        <input asp-for="ConfirmarContraseña" class="form-control" type="password" />
+        <span asp-validation-for="ConfirmarContraseña" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100" style="background-color: #FF4500; color: #000; border: 2px solid #CC5500">Registrarse</button>
+</form>
+¿Ya tienes una cuenta? <a asp-controller="Acceso" asp-action="Login">Iniciar sesión</a> <!--EN REGISTRASE-->
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+<!--No, asp-action en ASP.NET MVC (o ASP.NET Core MVC) no es el URL generado directamente por la vista, sino que es una acción en un controlador que se invoca cuando el enlace (o el botón, etc.) es clickeado.
+
+Explicación de asp-action:
+El atributo asp-action en un enlace (<a>) o en un formulario indica a qué acción del controlador debe dirigirse la solicitud cuando el usuario hace clic en el enlace o envía el formulario. Es decir, especifica la acción del controlador que se ejecutará, y el framework construye automáticamente la URL basada en esa información.
+
+Ejemplo de uso de asp-action:
+
+Método: término general en C#.
+
+Acción: es un método público dentro de un controlador, usado en aplicaciones web para responder a solicitudes.
+
+Piensa así:
+➡️ Toda acción es un método, pero no todo método es una acción web.
+
+¿Quieres ver un ejemplo de ambos funcionando juntos para comparar?
+<a asp-controller="Home" asp-action="Index">Ir a Inicio</a>-->

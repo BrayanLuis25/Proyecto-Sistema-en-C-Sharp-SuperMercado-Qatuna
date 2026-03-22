@@ -1,0 +1,69 @@
+@model appQatunaSist.Models.Producto
+
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-primary text-white text-center">
+            <h2 class="fw-bold">Crear Producto</h2>
+        </div>
+        <div class="card-body">
+            <form asp-controller="Inventario" asp-action="CrearProducto">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                <!-- Nombre -->
+                <div class="mb-3">
+                    <label asp-for="Nombre" class="form-label fw-bold">Nombre del Producto</label>
+                    <input asp-for="Nombre" class="form-control" placeholder="Ingrese el nombre del producto" />
+                    <span asp-validation-for="Nombre" class="text-danger"></span>
+                </div>
+
+                <!-- Descripción -->
+                <div class="mb-3">
+                    <label asp-for="Descripcion" class="form-label fw-bold">Descripción</label>
+                    <textarea asp-for="Descripcion" class="form-control" rows="3" placeholder="Ingrese una descripción"></textarea>
+                    <span asp-validation-for="Descripcion" class="text-danger"></span>
+                </div>
+
+                <!-- Precio -->
+                <div class="mb-3">
+                    <label asp-for="Precio" class="form-label fw-bold">Precio (S/)</label>
+                    <input asp-for="Precio" type="number" step="0.01" class="form-control" placeholder="Ingrese el precio del producto" />
+                    <span asp-validation-for="Precio" class="text-danger"></span>
+                </div>
+
+                <!-- Stock -->
+                <div class="mb-3">
+                    <label asp-for="Stock" class="form-label fw-bold">Stock Disponible</label>
+                    <input asp-for="Stock" type="number" class="form-control" placeholder="Ingrese la cantidad disponible" />
+                    <span asp-validation-for="Stock" class="text-danger"></span>
+                </div>
+
+                <!-- Fecha de Vencimiento -->
+                <div class="mb-3">
+                    <label asp-for="FechaVencimiento" class="form-label fw-bold">Fecha de Vencimiento</label>
+                    <input asp-for="FechaVencimiento" type="date" class="form-control" />
+                    <span asp-validation-for="FechaVencimiento" class="text-danger"></span>
+                </div>
+
+                <!-- Categoría -->
+                <div class="mb-3">
+                    <label asp-for="IdCategoria" class="form-label fw-bold">Categoría</label>
+                    <select asp-for="IdCategoria" class="form-select" asp-items="@(new SelectList(ViewBag.Categorias, "IdCategoria", "Nombre"))">
+                        <option value="">Seleccione una categoría</option>
+                    </select>
+                    <span asp-validation-for="IdCategoria" class="text-danger"></span>
+                </div>
+
+                <!-- Botón Crear -->
+                <div class="text-center mt-4">
+                    <input type="submit" value="Crear Producto" class="btn btn-success btn-lg px-4" />
+                </div>
+            </form>
+        </div>
+        <div class="card-footer text-center">
+            <a asp-action="ListadoProductos" class="btn btn-secondary btn-lg">
+                <i class="fas fa-arrow-left"></i> Volver a la Lista
+            </a>
+        </div>
+    </div>
+</div>
